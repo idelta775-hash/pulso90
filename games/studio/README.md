@@ -38,4 +38,9 @@ Este diretório é a entrada documental do laboratório de jogos originais. O co
 - Novo modo SQLite opcional, em instância separada no Master: `http://127.0.0.1:8789/`. Registro de comandos e salas restaurado após reinício; modo memória anterior preservado em 8787. Ver `../arena-server/README.md` e `../../docs/games-studio/ARENA_SERVER_V0_2_VALIDATION.md`.
 - Somente loopback; sem backup externo, autenticação global ou operação pública.
 
+## Arena OS v0.1 / Chess Arena
+- `../game-core/arena-core.mjs`: contrato versionado de jogos para chess e checkers, estados imutáveis, comandos e replays. A Chess Arena usa o contrato; os serviços de damas existentes permanecem no baseline e o adaptador foi testado.
+- `../chess-arena/`: xadrez local para dois jogadores com motor chess.js 1.4.0 BSD-2-Clause vendorizado e fixado por hash; interface própria. Ver `../../docs/games-studio/ARENA_OS_V0_1_VALIDATION.md`.
+- `node games/game-core/demo-server.cjs` serve apenas rotas dos jogos LAB em `http://127.0.0.1:8790/games/studio/`.
+
 Estado: laboratorio funcional local. Nao producao.
