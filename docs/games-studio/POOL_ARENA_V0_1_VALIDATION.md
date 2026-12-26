@@ -12,9 +12,16 @@ Diretorio: games/pool-arena/
 - Regras iniciais: atribuicao de lisas/listradas, troca de turno, falta por enca?apar branca, recuperacao da branca e condicao de vitoria/derrota da bola 8.
 - Pontuacao apenas local. Sem carteira, saldo, aposta, taxa de entrada, deposito ou premio.
 
+## Regras e fonte normativa
+- Referencia oficial: World Pool-Billiard Association, Rules of Play, effective 2025-09-15: https://wpapool.com/wp-content/uploads/2025/09/2025.09.15-WPA-Rules.pdf
+- Motor de arbitragem agora avalia abertura legal (bola enca?apada ou quatro bolas objetivas tocando tabela), mesa aberta, escolha de grupo somente por bola chamada e enca?apada, primeira bola correta, tabela ap?s contato, tacada de seguranca, falta e bola na mao, chamada de bola/ca?apa, perda por bola 8 antecipada/ca?apa errada/falta/bola 8 fora da mesa e reposicao da bola 8 na abertura.
+- A UI coleta bola e ca?apa chamadas e registra primeira colisao, bolas enca?apadas e contatos com tabelas.
+- Limitacao: as opcoes de reabertura apos quebra ilegal sao calculadas pelo motor, mas a interface atual escolhe automaticamente a alternativa de bola na mao/aceitar mesa conforme o estado; nao ha dialogo para o jogador escolher todas as alternativas. A reposicao da bola 8 na abertura usa politica automatica de recolocacao.
+- Nao representa certificacao WPA: regras de arbitragens fisicas, chamada visual obvia, bolas fora, toque acidental, double-hit, push shot, interferencia e situacoes de arbitro ainda nao sao simuladas.
+
 ## Testes automatizados
 Comando: node --check games/pool-arena/engine.js; node --check games/pool-arena/pool.js; node --test games/pool-arena/engine.test.cjs
-Resultado: 12 testes aprovados, 0 falhas. Cobertura: rack, IDs, tacada, bolas em movimento, atrito, colisao, cacapas, tabela, troca de turno, grupos, bola 8 e recuperacao da branca.
+Resultado: 32 testes aprovados, 0 falhas. Cobertura: rack, IDs, tacada, bolas em movimento, atrito, colisao, cacapas, tabela, troca de turno, grupos, bola 8 e recuperacao da branca, arbitragem de tacada chamada, falta, abertura, bola 8 e telemetria de primeiro contato/tabela.
 
 ## Teste de navegador
 - Servidor local Python HTTP em 127.0.0.1:8765.
@@ -24,7 +31,9 @@ Resultado: 12 testes aprovados, 0 falhas. Cobertura: rack, IDs, tacada, bolas em
 - Emulacao mobile 390x844: viewport real 390px, canvas responsivo 316x158, sem erros JavaScript.
 
 ## Limitacoes conhecidas
-- Ainda nao e uma implementacao oficial completa das regras WPA: falta validar primeira bola tocada, bola de seguranca, falta por nenhuma bola tocar tabela, bola na mao, regras de quebra, combinacoes e cenarios de bola 8.
+- A abertura e o rack seguem a disposicao basica WPA, mas ainda nao ha sorteio imparcial da ordem das bolas nem simulacao fisica de bola na mao para o break.
+- Ainda nao sao simulados: bolas impulsionadas para fora da mesa (a mesa atual rebate nas bordas), bola tocada acidentalmente, double-hit, push shot, interferencia, falta de pe no chao, jogada fora de turno em cliente concorrente e julgamentos do arbitro.
+- A interface autoescolhe reposicao da bola 8 na abertura e nao apresenta todas as opcoes de re-rack/aceitacao da mesa para o jogador.
 - CPU e heuristica simples; nao e adversario competitivo certificado.
 - Nao existe multiplayer, servidor autoritativo, ranking, torneio, replay assinado, anti-cheat, login ou persistencia online.
 - Fisica ainda precisa de testes de estabilidade numerica, simulacao de longa duracao e validacao com jogadores.
