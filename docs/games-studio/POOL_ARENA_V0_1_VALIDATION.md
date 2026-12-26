@@ -19,9 +19,15 @@ Diretorio: games/pool-arena/
 - A interface apresenta opcoes de reabertura/aceitacao ao jogador quando a decisao e dele; a CPU escolhe uma alternativa deterministica. Na bola 8 enca?apada na abertura, o jogador pode recolocar e continuar ou refazer a abertura.
 - Nao representa certificacao WPA: regras de arbitragens fisicas, chamada visual obvia, bolas fora, toque acidental, double-hit, push shot, interferencia e situacoes de arbitro ainda nao sao simuladas.
 
+## Evolucao de fisica e CPU
+- Integracao de movimento com subpassos de no maximo 1/120 s para reduzir tunneling e dependencia do frame rate.
+- Telemetria de tabela passa a contar somente contatos posteriores ao primeiro contato entre branca e bola objetiva.
+- CPU usa busca geometrica de ghost-ball: calcula ponto de contato, trajetoria ate a ca?apa, obstrucoes, angulo de corte e custo de distancia; seleciona a melhor tacada direta encontrada e usa saida de seguranca quando nao encontra linha clara.
+- Referencias tecnicas consultadas: Pooltool (separacao entre evolucao e resolucao de colisoes), projeto Billiards Physics Simulator (spin/atrito/cushion) e literatura de simulacao de colisao. Nenhuma dependencia nova foi adicionada.
+
 ## Testes automatizados
 Comando: node --check games/pool-arena/engine.js; node --check games/pool-arena/pool.js; node --test games/pool-arena/engine.test.cjs
-Resultado: 32 testes aprovados, 0 falhas. Cobertura: rack, IDs, tacada, bolas em movimento, atrito, colisao, cacapas, tabela, troca de turno, grupos, bola 8 e recuperacao da branca, arbitragem de tacada chamada, falta, abertura, bola 8 e telemetria de primeiro contato/tabela.
+Resultado: 39 testes aprovados, 0 falhas. Cobertura: rack, IDs, tacada, bolas em movimento, atrito, colisao, cacapas, tabela, troca de turno, grupos, bola 8 e recuperacao da branca, arbitragem de tacada chamada, falta, abertura, bola 8 e telemetria de primeiro contato/tabela, subpassos de fisica, busca geometrica de tacadas, filtro de grupo e 80 simulacoes aleatorias.
 
 ## Teste de navegador
 - Servidor local Python HTTP em 127.0.0.1:8765.
@@ -35,7 +41,7 @@ Resultado: 32 testes aprovados, 0 falhas. Cobertura: rack, IDs, tacada, bolas em
 - A abertura e o rack seguem a disposicao basica WPA, mas ainda nao ha sorteio imparcial da ordem das bolas nem simulacao fisica de bola na mao para o break.
 - Ainda nao sao simulados: bolas impulsionadas para fora da mesa (a mesa atual rebate nas bordas), bola tocada acidentalmente, double-hit, push shot, interferencia, falta de pe no chao, jogada fora de turno em cliente concorrente e julgamentos do arbitro.
 - A interface autoescolhe reposicao da bola 8 na abertura e nao apresenta todas as opcoes de re-rack/aceitacao da mesa para o jogador.
-- CPU e heuristica simples; nao e adversario competitivo certificado.
+- CPU usa avaliacao geometrica deterministica, mas ainda nao calcula efeitos, spin, tabelas intencionais, combinacoes, safety avancada nem estrategia multi-tacada; nao e adversario competitivo certificado.
 - Nao existe multiplayer, servidor autoritativo, ranking, torneio, replay assinado, anti-cheat, login ou persistencia online.
 - Fisica ainda precisa de testes de estabilidade numerica, simulacao de longa duracao e validacao com jogadores.
 - O lobby /games/ legado tenta consultar endpoint RGS configurado no runtime-config.json; o DNS desse endpoint falhou durante um teste de navegacao do lobby. A rota independente Pool Arena nao depende dele. Runtime config foi preservado, sem alteracao.
