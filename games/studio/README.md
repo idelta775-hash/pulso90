@@ -22,4 +22,8 @@ Este diretório é a entrada documental do laboratório de jogos originais. O co
 - Sem depósito, buy-in, carteira real, saque ou prêmio em dinheiro até gate jurídico documentado.
 - Não reutilizar jogos com licença GPL/AGPL em produto fechado sem análise de compatibilidade.
 
-Estado: laboratório e documentação. Não produção.
+## Damas Arena v0.1 e lobby independente
+- `../checkers-arena/`: jogo original local, 26 testes proprios aprovados; 44 testes existentes da sinuca aprovados em regressao. Ver `../../docs/games-studio/CHECKERS_ARENA_V0_1_VALIDATION.md`.
+- `index.html`: entrada dos dois jogos gratuitos originais, sem dependencia do catalogo legado.
+
+Estado: laboratorio funcional local. Nao producao.
