@@ -30,4 +30,8 @@ Este diretório é a entrada documental do laboratório de jogos originais. O co
 - `../tournament-core/`: torneios gratuitos de damas com 2-12 participantes, classificacao e replays validados e persistidos localmente. Ver `../../docs/games-studio/TOURNAMENT_CORE_V0_1_VALIDATION.md`.
 - Ainda sem multiplayer e sem integracao de outras modalidades; sem resultados monetarios.
 
+## Arena Server v0.1
+- `../arena-server/`: servidor autoritativo gratuito de damas, duas abas no Master; iniciar com `node games/arena-server/server.cjs`, acessar `http://127.0.0.1:8787/`. Ver `../arena-server/README.md` e `../../docs/games-studio/ARENA_SERVER_V0_1_VALIDATION.md`.
+- Somente loopback; sem producao, autenticacao global ou persistencia de salas.
+
 Estado: laboratorio funcional local. Nao producao.
