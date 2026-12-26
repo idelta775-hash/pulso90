@@ -12,6 +12,9 @@ Este diretório é a entrada documental do laboratório de jogos originais. O co
 - `vendor/billiard-clash`: submódulo MIT fixado no commit 858d611d843cb56af42c8be585f402f5ce42724a. 51 testes e build local aprovados; segurança ainda reprovada para produção por 2 vulnerabilidades moderadas em dependências de produção e 3 críticas em dependências de desenvolvimento.
 - Outros projetos clonados e avaliados estão no laboratório isolado do Master; ver `../../docs/games-studio/OPEN_SOURCE_GAME_ASSETS_REVIEW_2026-12-26.md` e `../../docs/games-studio/LOCAL_VALIDATION_2026-12-26.md`.
 
+## Primeiro jogo original
+- `../pool-arena/`: Pool Arena v0.1, implementacao propria Canvas/JavaScript, CPU local e 12 testes automatizados aprovados. Validacao headless aprovada para o fluxo basico. Ainda nao implementa regras oficiais completas nem multiplayer; ver `../../docs/games-studio/POOL_ARENA_V0_1_VALIDATION.md`.
+
 ## Regras técnicas obrigatórias
 - O servidor decide e valida todo estado competitivo; o cliente envia somente intenção de movimento/tacada.
 - Replays determinísticos e assinados; idempotência de comandos; proteção contra replay e desconexão.
