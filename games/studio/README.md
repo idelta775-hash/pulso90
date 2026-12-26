@@ -1,4 +1,4 @@
-# PULSO90 Games Studio (LAB)
+﻿# PULSO90 Games Studio (LAB)
 
 Este diretório é a entrada documental do laboratório de jogos originais. O conteúdo nesta branch não é servido pelo site e não habilita premiações, entradas ou pagamentos.
 
@@ -8,16 +8,15 @@ Este diretório é a entrada documental do laboratório de jogos originais. O co
 - Domino Arena: motor local de regras e informação oculta; manter a implementação original do Delta Game Master como baseline.
 - Tournament Core: matchmaking, temporadas, torneios Swiss/eliminação, replays, anti-cheat e classificação.
 
+## Referências vendorizadas
+- `vendor/billiard-clash`: submódulo MIT fixado no commit 858d611d843cb56af42c8be585f402f5ce42724a. 51 testes e build local aprovados; segurança ainda reprovada para produção por 2 vulnerabilidades moderadas em dependências de produção e 3 críticas em dependências de desenvolvimento.
+- Outros projetos clonados e avaliados estão no laboratório isolado do Master; ver `../../docs/games-studio/OPEN_SOURCE_GAME_ASSETS_REVIEW_2026-12-26.md` e `../../docs/games-studio/LOCAL_VALIDATION_2026-12-26.md`.
+
 ## Regras técnicas obrigatórias
 - O servidor decide e valida todo estado competitivo; o cliente envia somente intenção de movimento/tacada.
 - Replays determinísticos e assinados; idempotência de comandos; proteção contra replay e desconexão.
 - Separação absoluta entre créditos DEMO e qualquer produto financeiro.
 - Sem depósito, buy-in, carteira real, saque ou prêmio em dinheiro até gate jurídico documentado.
-- Não reutilizar jogos com licença GPL/AGPL em um produto fechado sem análise de compatibilidade.
-
-## Pesquisa e validação
-- Ver `../../docs/games-studio/OPEN_SOURCE_GAME_ASSETS_REVIEW_2026-12-26.md`.
-- Relatório de testes locais e downloads: `../../docs/games-studio/LOCAL_VALIDATION_2026-12-26.md`.
-- O primeiro candidato testado é billiard-clash (MIT); foi baixado em LAB, testado e construído, mas não está integrado nem publicado.
+- Não reutilizar jogos com licença GPL/AGPL em produto fechado sem análise de compatibilidade.
 
 Estado: laboratório e documentação. Não produção.
