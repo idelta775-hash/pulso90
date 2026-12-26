@@ -26,4 +26,8 @@ Este diretório é a entrada documental do laboratório de jogos originais. O co
 - `../checkers-arena/`: jogo original local, 26 testes proprios aprovados; 44 testes existentes da sinuca aprovados em regressao. Ver `../../docs/games-studio/CHECKERS_ARENA_V0_1_VALIDATION.md`.
 - `index.html`: entrada dos dois jogos gratuitos originais, sem dependencia do catalogo legado.
 
+## Tournament Core v0.1
+- `../tournament-core/`: torneios gratuitos de damas com 2-12 participantes, classificacao e replays validados e persistidos localmente. Ver `../../docs/games-studio/TOURNAMENT_CORE_V0_1_VALIDATION.md`.
+- Ainda sem multiplayer e sem integracao de outras modalidades; sem resultados monetarios.
+
 Estado: laboratorio funcional local. Nao producao.
