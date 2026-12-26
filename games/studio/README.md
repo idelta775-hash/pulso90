@@ -1,0 +1,25 @@
+﻿# PULSO90 Games Studio (LAB)
+
+Este diretório é a entrada documental do laboratório de jogos originais. O conteúdo nesta branch não é servido pelo site e não habilita premiações, entradas ou pagamentos.
+
+## Módulos previstos
+- Pool Arena: sinuca 8-ball original, baseada em estudo de física e regras WPA; partida DEMO contra CPU primeiro.
+- Chess Arena: xadrez com partidas grátis, rating e torneios; não ativar taxas de inscrição.
+- Domino Arena: motor local de regras e informação oculta; manter a implementação original do Delta Game Master como baseline.
+- Tournament Core: matchmaking, temporadas, torneios Swiss/eliminação, replays, anti-cheat e classificação.
+
+## Referências vendorizadas
+- `vendor/billiard-clash`: submódulo MIT fixado no commit 858d611d843cb56af42c8be585f402f5ce42724a. 51 testes e build local aprovados; segurança ainda reprovada para produção por 2 vulnerabilidades moderadas em dependências de produção e 3 críticas em dependências de desenvolvimento.
+- Outros projetos clonados e avaliados estão no laboratório isolado do Master; ver `../../docs/games-studio/OPEN_SOURCE_GAME_ASSETS_REVIEW_2026-12-26.md` e `../../docs/games-studio/LOCAL_VALIDATION_2026-12-26.md`.
+
+## Primeiro jogo original
+- `../pool-arena/`: Pool Arena v0.1, implementacao propria Canvas/JavaScript, CPU local e 39 testes automatizados aprovados. Validacao headless aprovada para o fluxo basico. Ainda nao implementa regras oficiais completas nem multiplayer; ver `../../docs/games-studio/POOL_ARENA_V0_1_VALIDATION.md`.
+
+## Regras técnicas obrigatórias
+- O servidor decide e valida todo estado competitivo; o cliente envia somente intenção de movimento/tacada.
+- Replays determinísticos e assinados; idempotência de comandos; proteção contra replay e desconexão.
+- Separação absoluta entre créditos DEMO e qualquer produto financeiro.
+- Sem depósito, buy-in, carteira real, saque ou prêmio em dinheiro até gate jurídico documentado.
+- Não reutilizar jogos com licença GPL/AGPL em produto fechado sem análise de compatibilidade.
+
+Estado: laboratório e documentação. Não produção.

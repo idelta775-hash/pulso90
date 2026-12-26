@@ -1,0 +1,3 @@
+[submodule "games/studio/vendor/billiard-clash"]
+	path = games/studio/vendor/billiard-clash
+	url = https://github.com/Lujain-ALghamdi/billiard-clash.git
