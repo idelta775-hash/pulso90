@@ -16,7 +16,7 @@ Diretorio: games/pool-arena/
 - Referencia oficial: World Pool-Billiard Association, Rules of Play, effective 2025-09-15: https://wpapool.com/wp-content/uploads/2025/09/2025.09.15-WPA-Rules.pdf
 - Motor de arbitragem agora avalia abertura legal (bola enca?apada ou quatro bolas objetivas tocando tabela), mesa aberta, escolha de grupo somente por bola chamada e enca?apada, primeira bola correta, tabela ap?s contato, tacada de seguranca, falta e bola na mao, chamada de bola/ca?apa, perda por bola 8 antecipada/ca?apa errada/falta/bola 8 fora da mesa e reposicao da bola 8 na abertura.
 - A UI coleta bola e ca?apa chamadas e registra primeira colisao, bolas enca?apadas e contatos com tabelas.
-- Limitacao: as opcoes de reabertura apos quebra ilegal sao calculadas pelo motor, mas a interface atual escolhe automaticamente a alternativa de bola na mao/aceitar mesa conforme o estado; nao ha dialogo para o jogador escolher todas as alternativas. A reposicao da bola 8 na abertura usa politica automatica de recolocacao.
+- A interface apresenta opcoes de reabertura/aceitacao ao jogador quando a decisao e dele; a CPU escolhe uma alternativa deterministica. Na bola 8 enca?apada na abertura, o jogador pode recolocar e continuar ou refazer a abertura.
 - Nao representa certificacao WPA: regras de arbitragens fisicas, chamada visual obvia, bolas fora, toque acidental, double-hit, push shot, interferencia e situacoes de arbitro ainda nao sao simuladas.
 
 ## Testes automatizados
@@ -26,6 +26,7 @@ Resultado: 32 testes aprovados, 0 falhas. Cobertura: rack, IDs, tacada, bolas em
 ## Teste de navegador
 - Servidor local Python HTTP em 127.0.0.1:8765.
 - Puppeteer headless: rota Pool Arena retornou HTTP 200; Canvas carregou e desenhou; partida iniciou; mensagem da CPU foi observada; CPU concluiu sua vez e devolveu o turno ao jogador; botao Nova Partida restaurou o estado inicial.
+- Teste de quebra fraca: o motor detectou abertura ilegal, mostrou opcoes, a CPU escolheu uma alternativa, executou a tacada seguinte e uma falta pos-contato devolveu a vez ao jogador com bola na mao; zero erros JavaScript.
 - Requisicoes da rota Pool Arena: sem falhas; erros JavaScript: zero.
 - Link de entrada no lobby /games/ e chamada na home confirmados por navegador.
 - Emulacao mobile 390x844: viewport real 390px, canvas responsivo 316x158, sem erros JavaScript.
