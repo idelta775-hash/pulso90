@@ -45,7 +45,7 @@ function createArenaServer({store=new MatchStore()}={}){
     const [file,type]=STATIC.get(url);
     const data=fs.readFileSync(path.join(__dirname,file));res.writeHead(200,{'Content-Type':type});res.end(data);return;
    }
-   if(method==='GET'&&url==='/health'){json(res,200,{ok:true,mode:'local-lab'});return;}
+   if(method==='GET'&&url==='/health'){store.checkStorage();json(res,200,{ok:true,mode:'local-lab',storage:store.storageMode});return;}
    if(method==='POST'&&url==='/api/matches'){json(res,201,store.create(await readJSON(req)));return;}
    if(method==='POST'&&url==='/api/matches/join'){json(res,200,store.join(await readJSON(req)));return;}
    const route=/^\/api\/matches\/([0-9a-f-]{36})(?:\/(moves|replay))?$/.exec(url);
@@ -69,7 +69,17 @@ function createArenaServer({store=new MatchStore()}={}){
 if(require.main===module){
  const port=Number(process.env.ARENA_PORT||8787);
  if(!Number.isInteger(port)||port<1024||port>65535)throw Error('ARENA_PORT must be 1024-65535');
- const server=createArenaServer();
- server.listen(port,'127.0.0.1',()=>console.log('PULSO90 Arena LAB: http://127.0.0.1:'+port+'/ (local only)'));
+ const file=process.env.ARENA_DB;
+ if(file&&!path.isAbsolute(file))throw Error('ARENA_DB must be an absolute path');
+ const repository=file?new (require('./persistence.cjs').SqliteCheckpoint)(file):null;
+ let store;
+ try{store=new MatchStore({repository});}catch(e){if(repository)repository.close();throw Error('Arena checkpoint refused; preserve database and inspect validation', {cause:e});}
+ const server=createArenaServer({store});
+ let repositoryClosed=false;
+ function closeRepository(){if(repository&&!repositoryClosed){repositoryClosed=true;repository.close();}}
+ server.on('close',closeRepository);
+ server.on('error',e=>{console.error('Arena startup error:',e.code||e.name);closeRepository();process.exitCode=1;});
+ for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close());
+ server.listen(port,'127.0.0.1',()=>console.log('PULSO90 Arena LAB: http://127.0.0.1:'+port+'/ (local only, '+store.storageMode+')'));
 }
 module.exports={createArenaServer};

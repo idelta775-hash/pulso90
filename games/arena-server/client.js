@@ -3,7 +3,7 @@
  const $=id=>document.getElementById(id),KEY='pulso90.arena.session.v1';
  let session=null,match=null,prefix=[],pending=null,busy=false,epoch=0,timer=null,online=true;
  const buttons=[];
- const errors={invalid_name:'Nome inválido.',duplicate_name:'Escolha outro nome.',invalid_invite:'Código inválido.',invite_not_found:'Convite não encontrado ou já utilizado.',capacity:'Limite de salas alcançado.',unauthorized:'A vaga não está mais disponível.',match_not_found:'A partida expirou ou o servidor reiniciou.',wrong_turn:'Não é sua vez.',stale_revision:'O estado mudou. Atualizando.',illegal_move:'Jogada rejeitada pelo servidor.',command_conflict:'Comando conflitante.',not_playing:'Partida não está em andamento.'};
+ const errors={invalid_name:'Nome inválido.',duplicate_name:'Escolha outro nome.',invalid_invite:'Código inválido.',invite_not_found:'Convite não encontrado ou já utilizado.',capacity:'Limite de salas alcançado.',unauthorized:'A vaga não está mais disponível.',match_not_found:'A partida expirou ou o servidor reiniciou.',wrong_turn:'Não é sua vez.',stale_revision:'O estado mudou. Atualizando.',illegal_move:'Jogada rejeitada pelo servidor.',command_conflict:'Comando conflitante.',not_playing:'Partida não está em andamento.',storage_conflict:'Outro processo alterou o registro. Reinicie esta instância do LAB.',storage_unavailable:'Armazenamento indisponível. Se enviou uma jogada, reenvie o mesmo comando.'};
  const note=text=>{$('notice').textContent=text;};
  class ApiError extends Error{constructor(status,code){super(code);this.status=status;this.code=code;}}
  async function request(path,body,token){
@@ -19,10 +19,10 @@
  function applySnapshot(next){
   if(match&&(next.revision<match.revision||next.revision===match.revision&&match.phase!=='waiting'&&next.phase==='waiting'))return;
   if(!match||next.revision!==match.revision||next.phase!==match.phase)prefix=[];
-  match=next;online=true;render();
+  const recovered=!online;match=next;online=true;if(recovered)note('Conexão restabelecida.');render();
  }
  function displayError(e){
-  if(e instanceof ApiError){note(errors[e.code]||'Solicitação rejeitada.');if(e.status===401||e.status===404&&session)clear();}
+  if(e instanceof ApiError){if(e.status>=500)online=false;note(errors[e.code]||'Solicitação rejeitada.');if(e.status===401||e.status===404&&session)clear();}
   else{online=false;note('Conexão indisponível. Tentando atualizar a partida.');}
  }
  function schedule(){

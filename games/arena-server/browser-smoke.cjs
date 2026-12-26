@@ -10,9 +10,15 @@ async function until(fn,label,ms=15000){
  throw Error('Timeout: '+label+(last?' ('+last.message+')':''));
 }
 async function main(){
- const server=createArenaServer();
- await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
- const base='http://127.0.0.1:'+server.address().port,profile=mkdtempSync(join(tmpdir(),'pulso-arena-'));
+ const persistent=process.env.ARENA_SMOKE_PERSIST==='1',root=mkdtempSync(join(tmpdir(),'pulso-arena-')),profile=join(root,'browser');
+ let server,repository;
+ async function start(port=0){
+  repository=persistent?new (require('./persistence.cjs').SqliteCheckpoint)(join(root,'arena.sqlite')):null;
+  const store=new (require('./match-store.cjs').MatchStore)({repository});server=createArenaServer({store});
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});return server.address().port;
+ }
+ async function stop(){if(server){const closing=server;server=null;closing.closeAllConnections();await new Promise(resolve=>closing.close(resolve));}if(repository){repository.close();repository=null;}}
+ const port=await start(),base='http://127.0.0.1:'+port;
  let child,ws,stderr='',sequence=0;const requests=new Map(),exceptions=[];
  try{
   child=spawn(browser,['--headless=new','--disable-gpu','--no-first-run','--user-data-dir='+profile,'--remote-debugging-port=0','--remote-debugging-address=127.0.0.1','about:blank'],{windowsHide:true});
@@ -61,12 +67,23 @@ async function main(){
   await call('Page.reload',{},b);
   await until(()=>evaluate(b,$('ply')+'.textContent==="Jogadas: 2" && '+$('seat')+'.textContent.includes("escuras")'),'guest restoration');
   for(const p of [a,b])assert(await evaluate(p,sq(33)+'.querySelector(".piece.white")!==null && '+sq(24)+'.querySelector(".piece.black")!==null && document.documentElement.scrollWidth<=innerWidth'));
+  if(persistent){
+   await stop();
+   await until(()=>evaluate(a,$('notice')+'.textContent.includes("indisponível")'),'browser observes disconnection');
+   await start(port);
+   await until(()=>evaluate(a,$('ply')+'.textContent==="Jogadas: 2" && '+$('status')+'.textContent.startsWith("Sua vez")'),'host after restart');
+   await until(()=>evaluate(b,$('ply')+'.textContent==="Jogadas: 2" && '+$('status')+'.textContent.includes("advers")'),'guest after restart');
+   await evaluate(a,'document.querySelector(".sq.pick").click();document.querySelector(".sq.target").click()');
+   await until(()=>evaluate(a,$('ply')+'.textContent==="Jogadas: 3"'),'host new move after restart');
+   await until(()=>evaluate(b,$('ply')+'.textContent==="Jogadas: 3"'),'guest new move after restart');
+   console.log('Persistent browser restart passed: same port, same tabs, same seats, next move synced.');
+  }
   assert.deepEqual(exceptions,[]);
   console.log('Browser smoke: two independent tabs, 1000px and 390px, create/join, both turns, shared board, reload restoration, no uncaught exceptions.');
  }finally{
   if(ws){ws.close();}if(child){child.kill();await delay(300);}
   for(const r of requests.values()){clearTimeout(r.timer);r.reject(Error('Browser closed'));}
-  server.closeAllConnections();await new Promise(resolve=>server.close(resolve));try{rmSync(profile,{recursive:true,force:true});}catch{}
+  await stop();try{rmSync(root,{recursive:true,force:true});}catch{}
  }
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1;});

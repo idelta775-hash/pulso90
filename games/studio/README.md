@@ -1,4 +1,4 @@
-﻿# PULSO90 Games Studio (LAB)
+# PULSO90 Games Studio (LAB)
 
 Este diretório é a entrada documental do laboratório de jogos originais. O conteúdo nesta branch não é servido pelo site e não habilita premiações, entradas ou pagamentos.
 
@@ -33,5 +33,9 @@ Este diretório é a entrada documental do laboratório de jogos originais. O co
 ## Arena Server v0.1
 - `../arena-server/`: servidor autoritativo gratuito de damas, duas abas no Master; iniciar com `node games/arena-server/server.cjs`, acessar `http://127.0.0.1:8787/`. Ver `../arena-server/README.md` e `../../docs/games-studio/ARENA_SERVER_V0_1_VALIDATION.md`.
 - Somente loopback; sem producao, autenticacao global ou persistencia de salas.
+
+## Arena Server v0.2 persistente
+- Novo modo SQLite opcional, em instância separada no Master: `http://127.0.0.1:8789/`. Registro de comandos e salas restaurado após reinício; modo memória anterior preservado em 8787. Ver `../arena-server/README.md` e `../../docs/games-studio/ARENA_SERVER_V0_2_VALIDATION.md`.
+- Somente loopback; sem backup externo, autenticação global ou operação pública.
 
 Estado: laboratorio funcional local. Nao producao.
