@@ -13,7 +13,7 @@ Este diretório é a entrada documental do laboratório de jogos originais. O co
 - Outros projetos clonados e avaliados estão no laboratório isolado do Master; ver `../../docs/games-studio/OPEN_SOURCE_GAME_ASSETS_REVIEW_2026-12-26.md` e `../../docs/games-studio/LOCAL_VALIDATION_2026-12-26.md`.
 
 ## Primeiro jogo original
-- `../pool-arena/`: Pool Arena v0.1, implementacao propria Canvas/JavaScript, CPU local e 39 testes automatizados aprovados. Validacao headless aprovada para o fluxo basico. Ainda nao implementa regras oficiais completas nem multiplayer; ver `../../docs/games-studio/POOL_ARENA_V0_1_VALIDATION.md`.
+- `../pool-arena/`: Pool Arena v0.1, implementacao propria Canvas/JavaScript, CPU local e 44 testes automatizados aprovados. Validacao headless aprovada para o fluxo basico. Ainda nao implementa regras oficiais completas nem multiplayer; ver `../../docs/games-studio/POOL_ARENA_V0_1_VALIDATION.md`.
 
 ## Regras técnicas obrigatórias
 - O servidor decide e valida todo estado competitivo; o cliente envia somente intenção de movimento/tacada.

@@ -19,6 +19,11 @@ Diretorio: games/pool-arena/
 - A interface apresenta opcoes de reabertura/aceitacao ao jogador quando a decisao e dele; a CPU escolhe uma alternativa deterministica. Na bola 8 enca?apada na abertura, o jogador pode recolocar e continuar ou refazer a abertura.
 - Nao representa certificacao WPA: regras de arbitragens fisicas, chamada visual obvia, bolas fora, toque acidental, double-hit, push shot, interferencia e situacoes de arbitro ainda nao sao simuladas.
 
+## Evolucao de fisica, CPU e efeitos
+- Controles de efeito lateral e retrocesso/avanco foram adicionados a interface; valores normalizados e limitados a [-1,1].
+- Efeito lateral produz curvatura leve e altera componente tangencial no contato com a tabela. Efeito longitudinal altera a resposta da branca apos colisao com bola objetiva e decai progressivamente.
+- Modelo de spin e aproximado, sem calibracao experimental de pano, taco, coeficientes de atrito ou comparacao com captura de movimento. Nao alegar realismo fisico profissional.
+
 ## Evolucao de fisica e CPU
 - Integracao de movimento com subpassos de no maximo 1/120 s para reduzir tunneling e dependencia do frame rate.
 - Telemetria de tabela passa a contar somente contatos posteriores ao primeiro contato entre branca e bola objetiva.
@@ -27,7 +32,7 @@ Diretorio: games/pool-arena/
 
 ## Testes automatizados
 Comando: node --check games/pool-arena/engine.js; node --check games/pool-arena/pool.js; node --test games/pool-arena/engine.test.cjs
-Resultado: 39 testes aprovados, 0 falhas. Cobertura: rack, IDs, tacada, bolas em movimento, atrito, colisao, cacapas, tabela, troca de turno, grupos, bola 8 e recuperacao da branca, arbitragem de tacada chamada, falta, abertura, bola 8 e telemetria de primeiro contato/tabela, subpassos de fisica, busca geometrica de tacadas, filtro de grupo e 80 simulacoes aleatorias.
+Resultado: 44 testes aprovados, 0 falhas. Cobertura: rack, IDs, tacada, bolas em movimento, atrito, colisao, cacapas, tabela, troca de turno, grupos, bola 8 e recuperacao da branca, arbitragem de tacada chamada, falta, abertura, bola 8 e telemetria de primeiro contato/tabela, subpassos de fisica, busca geometrica de tacadas, filtro de grupo, efeitos laterais/longitudinais, resposta em tabela e 80 simulacoes aleatorias.
 
 ## Teste de navegador
 - Servidor local Python HTTP em 127.0.0.1:8765.

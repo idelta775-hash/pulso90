@@ -49,3 +49,10 @@ test('bestShot respects assigned group and excludes opponent balls',()=>{const b
 test('bestShot includes eight only after group is cleared',()=>{const balls=[{id:0,kind:'cue',x:200,y:250},{id:8,kind:'eight',x:400,y:250},{id:1,kind:'solid',x:600,y:250,potted:true}];const plan=E.bestShot(balls,'solid');assert.ok(plan);assert.equal(plan.targetId,8)});
 
 test('randomized shot simulation remains finite and bounded',()=>{for(let seed=1;seed<=80;seed++){const balls=E.rack();const cue=balls[0];const angle=seed*2.399963229728653;E.shoot(balls,angle,20+(seed%80));for(let i=0;i<1200&&!E.allStopped(balls);i++)E.step(balls,1/120,{});for(const b of balls){assert.ok(Number.isFinite(b.x)&&Number.isFinite(b.y)&&Number.isFinite(b.vx)&&Number.isFinite(b.vy));if(!b.potted){assert.ok(b.x>=E.R+11.9&&b.x<=E.W-E.R-11.9);assert.ok(b.y>=E.R+11.9&&b.y<=E.H-E.R-11.9)}}}});
+
+test('shoot clamps spin controls and stores normalized values',()=>{const b=E.rack();assert.equal(E.shoot(b,0,50,{x:2,y:-2}),true);assert.equal(b[0].spinX,1);assert.equal(b[0].spinY,-1)});
+test('side spin changes cue trajectory and decays over time',()=>{const b=E.rack();E.shoot(b,0,65,{x:1,y:0});const cue=b[0],initial=cue.vy;for(let i=0;i<30;i++)E.step(b,1/120,{});assert.notEqual(cue.vy,initial);assert.ok(cue.spinX<1&&cue.spinX>0)});
+test('zero spin remains zero after simulation',()=>{const b=E.rack();E.shoot(b,0,65);for(let i=0;i<20;i++)E.step(b,1/120,{});assert.equal(b[0].spinX||0,0);assert.equal(b[0].spinY||0,0)});
+
+test('follow and draw spin modifies cue after object-ball contact',()=>{const b=[{id:0,kind:'cue',x:100,y:100,vx:100,vy:0,spinY:1},{id:1,kind:'solid',x:123,y:100,vx:0,vy:0}],base=[{id:0,kind:'cue',x:100,y:100,vx:100,vy:0},{id:1,kind:'solid',x:123,y:100,vx:0,vy:0}];E.step(b,1/120,{});E.step(base,1/120,{});assert.notEqual(b[0].vx,base[0].vx);assert.ok(b[0].spinY<1)});
+test('side spin modifies rebound tangent at cushion',()=>{const b=[{id:0,kind:'cue',x:24,y:200,vx:-100,vy:0,spinX:1}];E.step(b,1/120,{});assert.ok(b[0].vy>0)});
